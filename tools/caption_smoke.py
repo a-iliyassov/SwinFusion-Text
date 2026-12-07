@@ -11,7 +11,7 @@ processor = Blip2Processor.from_pretrained(MODEL)       # fisrt download  15 gb 
 model = Blip2ForConditionalGeneration.from_pretrained(MODEL, torch_dtype=dtype).to(device)
 model.eval()
 
-names = sorted(os.listdir(os.path.join(ROOT, "IR")))
+names = sorted(n for n in os.listdir(os.path.join(ROOT, "IR")) if n.lower().endswith(".png"))
 day   = [n for n in names if os.path.splitext(n)[0].endswith("D")][:5]
 night = [n for n in names if os.path.splitext(n)[0].endswith("N")][:5]
 

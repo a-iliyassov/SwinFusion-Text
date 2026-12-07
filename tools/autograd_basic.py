@@ -8,11 +8,11 @@ import torch
 # print("loss:", loss.item())
 
 # loss.backward()
-# print("w.grad после 1-го backward:", w.grad.item())
+# print("w.grad after 1-st backward:", w.grad.item())
 
 # loss = (w * x - y) ** 2       # counted loss one ,one time (w  didnt change)
 # loss.backward()
-# print("w.grad после 2-го backward:", w.grad.item())
+# print("w.grad after 2nd backward:", w.grad.item())
 
 
 

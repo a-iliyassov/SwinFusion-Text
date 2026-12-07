@@ -34,5 +34,5 @@ torch.save(out, OUT)
 # sanity check: the signatures of a single pair should be closer together than the signatures of random pairs
 v, r = out["test"]["vi"], out["test"]["ir"]
 cos = torch.nn.functional.cosine_similarity
-print("VI vs IR одной пары:", cos(v, r).mean().item())
-print("VI vs IR чужой пары:", cos(v, r.roll(1, dims=0)).mean().item())
+print("VI vs IR of one pair:", cos(v, r).mean().item())
+print("VI vs IR foreign pair :", cos(v, r.roll(1, dims=0)).mean().item())

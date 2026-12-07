@@ -3,7 +3,7 @@ from PIL import Image
 from transformers import Blip2Processor, Blip2ForConditionalGeneration
 
 MODEL = "Salesforce/blip2-opt-2.7b"
-SPLITS = {"test": "Dataset/testsets/MSRS", "train": "Dataset/trainsets/MSRS"}   # test первым: он меньше
+SPLITS = {"test": "Dataset/testsets/MSRS", "train": "Dataset/trainsets/MSRS"}   
 OUT = "captions/msrs_blip2.json"
 MAX_NEW_TOKENS = 30
 SAVE_EVERY = 20                     # save file every 20 pairs

@@ -6,7 +6,7 @@ print(a.shape, a.dtype)
 b = a.float() / 10
 print(b, b.dtype)
 
-img = cv2.imread("Dataset/testsets/MSRS/IR/00004N.png", 0)   # твой путь
+img = cv2.imread("Dataset/testsets/MSRS/IR/00004N.png", 0)   
 t = torch.from_numpy(img)
 print(type(img), img.shape, img.dtype)
 print(type(t), t.shape, t.dtype)

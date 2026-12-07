@@ -4,7 +4,7 @@ caps = json.load(open("captions/msrs_blip2.json"))
 for s in ["train", "test"]:
     for m in ["vi", "ir"]:
         c = collections.Counter(caps[s][n][m] for n in caps[s])
-        print(f"{s} {m}: uniqe captions {len(c)} из {len(caps[s])}; TOP-3: {c.most_common(3)}")
+        print(f"{s} {m}: uniqe captions {len(c)} from {len(caps[s])}; TOP-3: {c.most_common(3)}")
 
 e = torch.load("captions/msrs_clip_vitb32.pt")
 v, r = e["test"]["vi"], e["test"]["ir"]

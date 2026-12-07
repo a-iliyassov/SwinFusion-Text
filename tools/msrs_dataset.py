@@ -6,7 +6,7 @@ class MSRSPairs(Dataset):
     def __init__(self, root):                 # root = "../MSRS/test"
         self.ir_dir = os.path.join(root, "IR")
         self.vi_dir = os.path.join(root, "VI_Y")
-        self.names = sorted(os.listdir(self.ir_dir))
+        self.names = sorted(n for n in os.listdir(self.ir_dir) if n.lower().endswith(".png"))
         for name in self.names:
             vi_path = os.path.join(self.vi_dir, name)
             assert os.path.exists(vi_path), f"нет пары для {name}"
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     print(vi.shape, vi.dtype)
 
     loader = DataLoader(ds, batch_size=4, shuffle=True)
-    print("батчей:", len(loader))
+    print("batches:", len(loader))
 
     ir_b, vi_b = next(iter(loader))     # take one batch
     print(ir_b.shape, vi_b.shape)

@@ -9,7 +9,7 @@ ir_dir    = 'Dataset/testsets/MSRS/IR'
 vi_dir    = 'Dataset/testsets/MSRS/VI_Y'
 fused_dir = 'results/SwinFusion_MSRS'
 
-names = sorted(os.listdir(fused_dir))
+names = names = sorted(n for n in os.listdir(fused_dir) if n.lower().endswith(".png"))
 rows = []
 for name in names:
     ir = cv2.imread(os.path.join(ir_dir, name), 0)
@@ -36,9 +36,7 @@ for m in ['EN','SD','SF','MI']:
 
 with open('results/metrics_SwinFusion_MSRS.csv', 'w', newline='') as fin:
     writer = csv.DictWriter(fin, fieldnames=['name', 'EN', 'SD', 'SF', 'MI'])
-    writer.writeheader()      # первая строка: name,EN,SD,SF,MI
-    writer.writerows(rows)    # 361 строка, по одной на словарь
+    writer.writeheader()      # fisrt row : name,EN,SD,SF,MI
+    writer.writerows(rows)    # 361 row, one for dict
 
 
-# TODO: напечатать среднее каждой метрики по всем картинкам
-# TODO (по желанию): сохранить rows в results/metrics_SwinFusion_MSRS.csv через csv.DictWriter

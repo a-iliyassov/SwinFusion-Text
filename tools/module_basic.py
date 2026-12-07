@@ -29,5 +29,5 @@ for step in range(50):
     if step % 10 == 0:
         print(f"step {step}: w = {model.w.item():.3f}, b = {model.b.item():.3f}, loss = {loss.item():.4f}")
 
-print("итог:", model.w.item(), model.b.item())
+print("Result:", model.w.item(), model.b.item())
 print(list(model.parameters()))
