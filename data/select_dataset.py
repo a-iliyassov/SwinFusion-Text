@@ -65,6 +65,10 @@ def define_Dataset(dataset_opt):
         from data.dataset_mef import DatasetMEF as D
     elif dataset_type in ['mef', 'vif', 'mff', 'nir', 'med']:
         from data.dataset_wogt import Dataset as D
+       
+    # IR-visible fusion + CLIP text embedding of the pair (T, [1024])
+    elif dataset_type in ['vif_text']:
+        from data.dataset_vif_text import DatasetVIFText as D
 
     # -----------------------------------------
     # common
