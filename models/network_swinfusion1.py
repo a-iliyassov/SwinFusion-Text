@@ -1061,6 +1061,30 @@ class UpsampleOneStep(nn.Sequential):
         flops = H * W * self.num_feat * 3 * 9
         return flops
 
+class FiLM(nn.Module):
+    """Feature-wise Linear Modulation: the text vector scales and shifts each feature map.
+    Same idea as FeatureWiseAffine in Text-IF (model/Text_IF_model.py).
+    x: [B, C, H, W] feature maps, t: [B, text_dim] text vector.
+    """
+    def __init__(self, text_dim, num_channels, hidden_dim=64):
+        super().__init__()
+        self.mlp = nn.Sequential(
+            nn.Linear(text_dim, hidden_dim),
+            nn.LeakyReLU(),
+            nn.Linear(hidden_dim, num_channels * 2),    # gamma and beta for every channel
+        )
+
+    def zero_init(self):
+        # last layer = 0  ->  gamma = beta = 0  ->  x unchanged at the start of training
+        nn.init.zeros_(self.mlp[2].weight)
+        nn.init.zeros_(self.mlp[2].bias)
+
+    def forward(self, x, t):
+        B = x.shape[0]
+        out = self.mlp(t)                                # [B, 2C]
+        gamma, beta = out.view(B, -1, 1, 1).chunk(2, dim=1)   # [B, C, 1, 1] each
+        return (1 + gamma) * x + beta
+
 
 class SwinFusion(nn.Module):
     r""" SwinIR
@@ -1096,8 +1120,8 @@ class SwinFusion(nn.Module):
                  window_size=7, mlp_ratio=4., qkv_bias=True, qk_scale=None,
                  drop_rate=0., attn_drop_rate=0., drop_path_rate=0.1,
                  norm_layer=nn.LayerNorm, ape=False, patch_norm=True,
-                 use_checkpoint=False, upscale=2, img_range=1., upsampler='', resi_connection='1conv',
-                 **kwargs):
+                 use_checkpoint=False, upscale=2, img_range=1., upsampler='', resi_connection='1conv', 
+                 text_dim=0, **kwargs):
         super(SwinFusion, self).__init__()
         num_out_ch = in_chans
         num_feat = 64
@@ -1295,6 +1319,13 @@ class SwinFusion(nn.Module):
 
         self.apply(self._init_weights)
 
+        # text conditioning (FiLM after Fusion). Created after self.apply(...),
+        # otherwise _init_weights would overwrite the zero init of the last layer
+        self.film = None
+        if text_dim > 0:
+            self.film = FiLM(text_dim, embed_dim)   # 1024 -> gamma, beta for 60 channels
+            self.film.zero_init()                    # start: identical to SwinFusion
+
     def _init_weights(self, m):
         if isinstance(m, nn.Linear):
             trunc_normal_(m.weight, std=.02)
@@ -1396,7 +1427,7 @@ class SwinFusion(nn.Module):
         x = self.conv_last3(x) 
         return x
 
-    def forward(self, A, B):
+    def forward(self, A, B, T=None):                    
         # print("Initializing the model")
         x = A
         y = B
@@ -1414,9 +1445,11 @@ class SwinFusion(nn.Module):
         # Feedforward
         x = self.forward_features_Ex_A(x)
         y = self.forward_features_Ex_B(y)
-        x = self.forward_features_Fusion(x, y)
-        x = self.forward_features_Re(x)                  
-        
+        x = self.forward_features_Fusion(x, y)           # [B, 60, H, W]
+        if self.film is not None:                        
+            x = self.film(x, T)
+        x = self.forward_features_Re(x)
+
         x = x / self.img_range + self.mean
         return x[:, :, :H*self.upscale, :W*self.upscale]
 
