@@ -77,6 +77,8 @@
     },
     "train": {
       "manual_seed": 42,
+      
+      "total_steps": 10000,
 
       "G_lossfn_type": "vif" // "l1" preferred | "l2sum" | "l2" | "ssim" | "charbonnier"
       ,

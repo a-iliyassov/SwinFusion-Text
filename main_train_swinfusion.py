@@ -254,6 +254,12 @@ def main(json_path='options/swinir/train_swinir_sr_lightweight.json'):
 
                     # testing log
                     logger.info('<epoch:{:3d}, iter:{:8,d}, Average PSNR : {:<.2f}dB\n'.format(epoch, current_step, avg_psnr))
+                        # -------------------------------
+            # 7) stop after total_steps (if set in the config)
+            # -------------------------------
+            if opt['train']['total_steps'] and current_step >= opt['train']['total_steps']:
+                print('Training finished at step {}'.format(current_step))
+                return
 
 if __name__ == '__main__':
     main()
