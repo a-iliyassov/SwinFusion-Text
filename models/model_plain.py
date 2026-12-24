@@ -166,6 +166,10 @@ class ModelPlain(ModelBase):
     def feed_data(self, data, need_GT=False, phase='test'):
         self.A = data['A'].to(self.device)
         self.B = data['B'].to(self.device)
+        if 'T' in data:
+            self.T = data['T'].to(self.device)
+        else:
+            self.T = None
         if need_GT:
             self.GT = data['GT'].to(self.device)
 
@@ -173,7 +177,7 @@ class ModelPlain(ModelBase):
     # feed L to netG
     # ----------------------------------------
     def netG_forward(self, phase='test'):
-        self.E = self.netG(self.A, self.B)
+        self.E = self.netG(self.A, self.B, self.T)
         # with torch.no_grad():
         #     self.E_contrast = self.netG(self.A_contrast.detach(), self.B_contrast.detach()).detach()
         # print(self.A.shape,self.A_contrast.shape,self.B_contrast.shape)

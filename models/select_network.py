@@ -225,7 +225,8 @@ def define_G(opt):
                    num_heads=opt_net['num_heads'],
                    mlp_ratio=opt_net['mlp_ratio'],
                    upsampler=opt_net['upsampler'],
-                   resi_connection=opt_net['resi_connection'])
+                   resi_connection=opt_net['resi_connection'],
+                   text_dim=opt_net['text_dim'] or 0)
 
     # ----------------------------------------
     # others
