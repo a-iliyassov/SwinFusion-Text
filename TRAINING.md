@@ -49,19 +49,10 @@ python main_train_swinfusion.py --opt options/swinir/train_swinfusion_vif_text.j
 python main_train_swinfusion.py --opt options/swinir/train_swinfusion_vif_text_shuffled.json
 ```
 
-If GPU time is limited, the first two runs have priority.
+Training stops by itself at 10,000 steps. If GPU time is limited, please start with the first two runs.
 
-- **GPUs:** set `gpu_ids` in all three configs, e.g. `[0]` for one GPU. With several ids the
-  batch is split between them (`DataParallel`). The total batch size is 12 (`dataloader_batch_size`);
-  if it does not fit in memory, reduce it to the same value in all three configs.
-- **Length:** training stops by itself at 10,000 steps (`total_steps`), the step of the
-  published SwinFusion weights.
-- **Every 1,000 steps** the code saves a checkpoint and fuses the 361 test images.
-  Please check that the first run passes step 1,000 before leaving it unattended.
-- **Resuming:** run the same command again, it continues from the last checkpoint.
-  To start from scratch, delete the output folder of that run.
-
-Training has been checked only on CPU for a few steps; it has not been run on a GPU yet.
+- Set `gpu_ids` to match your machine. If you change the batch size, please change it in all three configs.
+- This code has not been run on a GPU yet, so please check that the first run passes step 1,000 (first checkpoint and test).
 
 ## 5. What to send back
 
