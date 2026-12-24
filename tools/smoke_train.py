@@ -10,7 +10,8 @@ from models.select_model import define_Model
 STEPS = 10
 
 # same config as the real training, only small changes for a laptop
-opt = option.parse('options/swinir/train_swinfusion_vif_text.json')
+config = sys.argv[1] if len(sys.argv) > 1 else 'options/swinir/train_swinfusion_vif_text.json'
+opt = option.parse(config)
 opt['dist'] = False                                  # one process
 opt['path']['root'] = tempfile.mkdtemp()             # do not write into Model/
 opt = option.dict_to_nonedict(opt)
@@ -31,8 +32,9 @@ for step in range(1, STEPS + 1):
     model.update_learning_rate(step)
     model.feed_data(batch)
     model.optimize_parameters(step)
+    film_sum = film.mlp[2].weight.abs().sum().item() if film is not None else 0.0
     print('step {:2d} | loss {:.4f} | FiLM last layer {:.6f}'.format(
-        step, model.current_log()['G_loss'], film.mlp[2].weight.abs().sum().item()))
+        step, model.current_log()['G_loss'], film_sum))
 
 # does the text change the output? same images, swapped captions
 model.netG.eval()

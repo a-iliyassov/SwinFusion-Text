@@ -158,6 +158,7 @@ def main(json_path='options/swinir/train_swinir_sr_lightweight.json'):
 
     model = define_Model(opt)
     model.init_train()
+    torch.manual_seed(seed)    # same data order for all runs, with or without FiLM
     # if opt['rank'] == 0:
     #     logger.info(model.info_network())
     #     logger.info(model.info_params())

@@ -33,7 +33,7 @@ class DatasetVIFText(data.Dataset):
 
         # text embeddings 
         # file: {'train': {'names', 'vi', 'ir'}, 'test': {...}}
-        emb = torch.load('captions/msrs_clip_vitb32.pt', map_location='cpu')
+        emb = torch.load(opt['text_emb'] or 'captions/msrs_clip_vitb32.pt', map_location='cpu')
         part = emb[opt['phase']]          # 'train' or 'test'
 
         # VI first, then IR: [N, 512] + [N, 512] -> [N, 1024]

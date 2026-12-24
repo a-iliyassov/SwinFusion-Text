@@ -1,3 +1,41 @@
+
+# SwinFusion-Text
+
+Fork of [SwinFusion](https://github.com/Linfeng-Tang/SwinFusion) for a bachelor internship project. It tests whether an automatically generated text description of the
+input images improves infrared-visible image fusion.
+
+**How to train:** see [TRAINING.md](TRAINING.md).
+
+IR + VI images -> BLIP-2 captions -> CLIP embeddings -> FiLM layer after the fusion stage of SwinFusion
+
+### What was changed in the original code
+
+| File | Change |
+|---|---|
+| `models/network_swinfusion1.py` | FiLM layer after the fusion stage; `text_dim=0` gives the original network |
+| `models/select_network.py` | reads `text_dim` from the config |
+| `models/model_plain.py` | passes the text embedding `T` to the network |
+| `models/model_base.py`, `models/loss_vif.py` | can also run on CPU; the loss itself is unchanged |
+| `data/select_dataset.py` | registers the new dataset |
+| `main_train_swinfusion.py` | stops at `total_steps`; same data order for all runs |
+
+### What was added
+
+| File | Purpose |
+|---|---|
+| `data/dataset_vif_text.py` | loads IR/VI pairs together with their text embedding |
+| `options/swinir/train_swinfusion_vif_{baseline,text,text_shuffled}.json` | configs of the three runs |
+| `captions/` | BLIP-2 captions and CLIP embeddings for MSRS |
+| `tools/caption_msrs.py`, `tools/clip_embed.py` | generate the captions and embeddings |
+| `tools/shuffle_text.py` | creates the shuffled embeddings for the control run |
+| `tools/smoke_train.py` | 10-step check of the training code |
+| `tools/eval_metrics.py`, `tools/fusion_metrics.py` | fusion metrics (EN, SD, SF, MI) |
+
+
+---
+
+
+
 <h1 align="center"><a href="https://ieeexplore.ieee.org/document/9812535">SwinFusion: Cross-domain Long-range Learning for General Image Fusion via Swin Transformer</a></h1>
 
 <p align="center"><a href="https://sites.google.com/site/jiayima2013">Jiayi Ma</a>&emsp; <a href="https://github.com/Linfeng-Tang">Linfeng Tang</a>&emsp; Fan Fan&emsp; Jun Huang&emsp; Xiaoguang Mei&emsp; Yong Ma</p>
