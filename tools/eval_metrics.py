@@ -9,7 +9,7 @@ ir_dir    = 'Dataset/testsets/MSRS/IR'
 vi_dir    = 'Dataset/testsets/MSRS/VI_Y'
 fused_dir = 'results/SwinFusion_MSRS'
 
-names = names = sorted(n for n in os.listdir(fused_dir) if n.lower().endswith(".png"))
+names = sorted(n for n in os.listdir(fused_dir) if n.lower().endswith(".png"))
 rows = []
 for name in names:
     ir = cv2.imread(os.path.join(ir_dir, name), 0)
